@@ -3,6 +3,7 @@ using ComputerRepairManagement.Data;
 using ComputerRepairManagement.Repositories;
 using ComputerRepairManagement.Repositories.EntityFramework;
 using ComputerRepairManagement.Reports;
+using ComputerRepairManagement.Reports.Export;
 using Microsoft.Extensions.Configuration;
 using Serilog;
 
@@ -29,6 +30,10 @@ namespace ComputerRepairManagement.IoC
             builder.RegisterType<StoragePlaceRepository>().As<IStoragePlaceRepository>().SingleInstance();
             builder.RegisterType<StorageHistoryRepository>().As<IStorageHistoryRepository>().SingleInstance();
             builder.RegisterType<ReportService>().AsSelf().SingleInstance();
+            builder.RegisterType<ReportOutput>().AsSelf().SingleInstance();
+            builder.RegisterType<WordReferenceReport>().AsSelf().SingleInstance();
+            builder.RegisterType<ExcelWarehouseReport>().AsSelf().SingleInstance();
+            builder.RegisterType<PdfRepairReport>().AsSelf().SingleInstance();
 
             builder.RegisterAssemblyTypes(typeof(ServiceContainer).Assembly)
                 .Where(type => type.IsSubclassOf(typeof(Form)) && !type.IsAbstract)

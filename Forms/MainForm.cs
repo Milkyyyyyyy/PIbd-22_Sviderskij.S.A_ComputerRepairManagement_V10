@@ -71,6 +71,10 @@ namespace ComputerRepairManagement.Forms
             menu.DropDownItems.Add(CreateMenuItem("Остатки запчастей по складам", "partsStockReportMenuItem", () => OpenForm<PartsStockReportForm>()));
             menu.DropDownItems.Add(CreateMenuItem("Выручка за период", "revenueReportMenuItem", () => OpenForm<RevenueReportForm>()));
             menu.DropDownItems.Add(CreateMenuItem("Занятость складов", "warehouseOccupancyReportMenuItem", () => OpenForm<WarehouseOccupancyReportForm>()));
+            menu.DropDownItems.Add(new ToolStripSeparator());
+            menu.DropDownItems.Add(CreateMenuItem("Справочники в Word", "wordReferenceReportMenuItem", () => OpenForm<WordReferenceReportForm>()));
+            menu.DropDownItems.Add(CreateMenuItem("Операции склада в Excel", "excelWarehouseReportMenuItem", () => OpenForm<ExcelWarehouseReportForm>()));
+            menu.DropDownItems.Add(CreateMenuItem("Работы по видам ремонта в PDF", "pdfRepairReportMenuItem", () => OpenForm<PdfRepairReportForm>()));
             return menu;
         }
 
