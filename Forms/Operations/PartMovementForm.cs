@@ -150,24 +150,8 @@ namespace ComputerRepairManagement.Forms.Operations
                 : MovementType.Incoming;
             var quantity = (int)_quantityNumeric.Value;
 
-            if (movementType == MovementType.Outgoing)
-            {
-                var stock = GetStock(part.Id, warehouse.Id);
-                if (quantity > stock)
-                {
-                    MessageBox.Show(
-                        this,
-                        $"Недостаточно запчастей на складе. Доступный остаток: {stock}.",
-                        "Ошибка ввода",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                    return false;
-                }
-            }
-
-            var id = FormUtils.GetNextId(_movements.GetAll(), item => item.Id);
             var movement = PartMovement.Create(
-                id,
+                0,
                 part.Id,
                 warehouse.Id,
                 operationId,
@@ -177,16 +161,6 @@ namespace ComputerRepairManagement.Forms.Operations
 
             _movements.Add(movement);
             return true;
-        }
-
-        private int GetStock(int partId, int warehouseId)
-        {
-            return _movements
-                .GetByPartId(partId)
-                .Where(movement => movement.WarehouseId == warehouseId)
-                .Sum(movement => movement.MovementType == MovementType.Incoming
-                    ? movement.Quantity
-                    : -movement.Quantity);
         }
     }
 }

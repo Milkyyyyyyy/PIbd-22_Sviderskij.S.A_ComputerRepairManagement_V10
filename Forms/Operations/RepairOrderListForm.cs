@@ -6,17 +6,14 @@ namespace ComputerRepairManagement.Forms.Operations
     {
         private readonly IRepairOrderRepository _orders;
         private readonly IDeviceRepository _devices;
-        private readonly IStorageHistoryRepository _history;
 
         public RepairOrderListForm(
             IRepairOrderRepository orders,
-            IDeviceRepository devices,
-            IStorageHistoryRepository history)
+            IDeviceRepository devices)
             : base("Заявки на ремонт")
         {
             _orders = orders;
             _devices = devices;
-            _history = history;
 
             ConfigureColumns();
             DisableDelete();
@@ -49,7 +46,7 @@ namespace ComputerRepairManagement.Forms.Operations
 
         private void ShowForm(RepairOrder? order)
         {
-            using var form = new RepairOrderForm(_orders, _devices, _history, order);
+            using var form = new RepairOrderForm(_orders, _devices, order);
             if (form.ShowDialog(this) == DialogResult.OK)
             {
                 RefreshItems();

@@ -130,7 +130,19 @@ namespace ComputerRepairManagement.Forms
                 return;
             }
 
-            action(item);
+            try
+            {
+                action(item);
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(
+                    this,
+                    exception.Message,
+                    "Ошибка операции",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         private T? GetSelectedItem()

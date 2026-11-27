@@ -110,7 +110,14 @@ namespace ComputerRepairManagement.Reports
                 .ToList();
         }
 
-        public IReadOnlyList<RevenueReportRow> GetRevenueByMonth(DateTime from, DateTime to)
+        public IReadOnlyList<RevenueReportRow> GetRevenueByMonth(DateTime from, DateTime to) =>
+            GetRevenueByPeriod(from, to, date => new DateTime(date.Year, date.Month, 1), "MM.yyyy");
+
+        public IReadOnlyList<RevenueReportRow> GetRevenueByYear(DateTime from, DateTime to) =>
+            GetRevenueByPeriod(from, to, date => new DateTime(date.Year, 1, 1), "yyyy");
+
+        private IReadOnlyList<RevenueReportRow> GetRevenueByPeriod(
+            DateTime from, DateTime to, Func<DateTime, DateTime> startOfPeriod, string periodFormat)
         {
             var orders = GetRevenueOrders(from, to);
 
@@ -121,11 +128,11 @@ namespace ComputerRepairManagement.Reports
                 {
                     var order = orders[operation.OrderId];
                     var date = order.CompletedAt ?? order.AcceptedAt;
-                    return new DateTime(date.Year, date.Month, 1);
+                    return startOfPeriod(date);
                 })
                 .OrderBy(group => group.Key)
                 .Select(group => new RevenueReportRow(
-                    group.Key.ToString("MM.yyyy"),
+                    group.Key.ToString(periodFormat),
                     group.Count(),
                     group.Sum(operation => operation.Price)))
                 .ToList();

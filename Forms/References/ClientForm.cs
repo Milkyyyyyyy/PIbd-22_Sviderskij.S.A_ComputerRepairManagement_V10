@@ -44,7 +44,7 @@ namespace ComputerRepairManagement.Forms.References
                 return false;
             }
 
-            var id = _client?.Id ?? FormUtils.GetNextId(_clients.GetAll(), item => item.Id);
+            var id = _client?.Id ?? 0;
             var client = Client.Create(id, fullName, _phoneTextBox.Text);
 
             if (_client is null)

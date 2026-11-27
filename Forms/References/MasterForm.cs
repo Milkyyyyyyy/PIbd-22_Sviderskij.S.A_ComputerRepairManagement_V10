@@ -44,7 +44,7 @@ namespace ComputerRepairManagement.Forms.References
                 return false;
             }
 
-            var id = _master?.Id ?? FormUtils.GetNextId(_masters.GetAll(), item => item.Id);
+            var id = _master?.Id ?? 0;
             var master = Master.Create(id, fullName, _phoneTextBox.Text);
 
             if (_master is null)

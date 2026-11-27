@@ -2,11 +2,6 @@ namespace ComputerRepairManagement.Forms
 {
     internal static class FormUtils
     {
-        public static int GetNextId<T>(IEnumerable<T> items, Func<T, int> idSelector)
-        {
-            return items.Select(idSelector).DefaultIfEmpty(0).Max() + 1;
-        }
-
         public static bool ConfirmDelete(IWin32Window owner, string description)
         {
             return MessageBox.Show(

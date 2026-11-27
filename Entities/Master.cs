@@ -2,9 +2,15 @@ using ComputerRepairManagement.Utils;
 
 public class Master
 {
+    [System.ComponentModel.DataAnnotations.Key]
     public int Id { get; private set; }
-    public string FullName { get; private set; }
+    [System.ComponentModel.DataAnnotations.Required]
+    public string FullName { get; private set; } = null!;
     public string? Phone { get; private set; }
+
+    protected Master()
+    {
+    }
 
     private Master(int id, string fullName, string? phone)
     {

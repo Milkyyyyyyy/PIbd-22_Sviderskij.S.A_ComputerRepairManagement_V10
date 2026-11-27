@@ -120,9 +120,8 @@ namespace ComputerRepairManagement.Forms.Operations
                 return false;
             }
 
-            var id = FormUtils.GetNextId(_operations.GetAll(), item => item.Id);
             var operation = RepairOperation.Create(
-                id,
+                0,
                 order.Id,
                 repairType.Id,
                 master.Id,

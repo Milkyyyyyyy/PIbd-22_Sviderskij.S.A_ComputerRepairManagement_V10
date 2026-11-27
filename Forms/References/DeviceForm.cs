@@ -85,7 +85,7 @@ namespace ComputerRepairManagement.Forms.References
                 return false;
             }
 
-            var id = _device?.Id ?? FormUtils.GetNextId(_devices.GetAll(), item => item.Id);
+            var id = _device?.Id ?? 0;
             var device = Device.Create(
                 id,
                 client.Id,

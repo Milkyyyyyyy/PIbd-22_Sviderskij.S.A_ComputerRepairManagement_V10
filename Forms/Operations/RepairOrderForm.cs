@@ -6,7 +6,6 @@ namespace ComputerRepairManagement.Forms.Operations
     {
         private readonly IRepairOrderRepository _orders;
         private readonly IDeviceRepository _devices;
-        private readonly IStorageHistoryRepository _history;
         private readonly RepairOrder? _order;
         private readonly ComboBox _deviceComboBox = new()
         {
@@ -56,13 +55,11 @@ namespace ComputerRepairManagement.Forms.Operations
         public RepairOrderForm(
             IRepairOrderRepository orders,
             IDeviceRepository devices,
-            IStorageHistoryRepository history,
             RepairOrder? order = null)
             : base(order is null ? "Новая заявка" : "Редактирование заявки")
         {
             _orders = orders;
             _devices = devices;
-            _history = history;
             _order = order;
 
             BuildFields();
@@ -157,7 +154,7 @@ namespace ComputerRepairManagement.Forms.Operations
             var completedAt = _isCompletedCheckBox.Checked ? _completedAtPicker.Value : (DateTime?)null;
             var accessories = CollectAccessories();
 
-            var id = _order?.Id ?? FormUtils.GetNextId(_orders.GetAll(), item => item.Id);
+            var id = _order?.Id ?? 0;
             var order = RepairOrder.Create(
                 id,
                 device.Id,
@@ -174,16 +171,6 @@ namespace ComputerRepairManagement.Forms.Operations
             else
             {
                 _orders.Update(order);
-            }
-
-            if (status == OrderStatus.Issued)
-            {
-                foreach (var record in _history
-                             .GetByOrderId(order.Id)
-                             .Where(record => record.RemovedAt is null))
-                {
-                    _history.Close(record.Id, DateTime.Now);
-                }
             }
 
             return true;

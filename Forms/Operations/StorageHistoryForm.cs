@@ -166,7 +166,7 @@ namespace ComputerRepairManagement.Forms.Operations
                 }
             }
 
-            var id = _record?.Id ?? FormUtils.GetNextId(_history.GetAll(), item => item.Id);
+            var id = _record?.Id ?? 0;
             var record = StorageHistory.Create(
                 id,
                 order.Id,

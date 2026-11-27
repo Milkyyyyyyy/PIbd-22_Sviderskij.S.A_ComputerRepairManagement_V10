@@ -1,8 +1,13 @@
 public class StoragePlace
 {
+    [System.ComponentModel.DataAnnotations.Key]
     public int Id { get; private set; }
     public int WarehouseId { get; private set; }
     public int PlaceNumber { get; private set; }
+
+    protected StoragePlace()
+    {
+    }
 
     private StoragePlace(int id, int warehouseId, int placeNumber)
     {

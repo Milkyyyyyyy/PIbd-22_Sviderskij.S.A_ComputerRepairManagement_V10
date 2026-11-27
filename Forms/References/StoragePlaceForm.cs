@@ -100,7 +100,7 @@ namespace ComputerRepairManagement.Forms.References
                 return false;
             }
 
-            var id = _place?.Id ?? FormUtils.GetNextId(_places.GetAll(), item => item.Id);
+            var id = _place?.Id ?? 0;
             var place = StoragePlace.Create(id, warehouse.Id, placeNumber);
 
             if (_place is null)

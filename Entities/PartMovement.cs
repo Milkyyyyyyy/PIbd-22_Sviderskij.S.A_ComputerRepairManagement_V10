@@ -1,5 +1,6 @@
 public class PartMovement
 {
+    [System.ComponentModel.DataAnnotations.Key]
     public int Id { get; private set; }
     public int PartId { get; private set; }
     public int WarehouseId { get; private set; }
@@ -7,6 +8,16 @@ public class PartMovement
     public MovementType MovementType { get; private set; }
     public int Quantity { get; private set; }
     public DateTime MovementDate { get; private set; }
+
+    [System.ComponentModel.DataAnnotations.Schema.ForeignKey(nameof(PartId))]
+    public Part Part { get; private set; } = null!;
+
+    [System.ComponentModel.DataAnnotations.Schema.ForeignKey(nameof(OperationId))]
+    public RepairOperation? Operation { get; private set; }
+
+    protected PartMovement()
+    {
+    }
 
     private PartMovement(
         int id,

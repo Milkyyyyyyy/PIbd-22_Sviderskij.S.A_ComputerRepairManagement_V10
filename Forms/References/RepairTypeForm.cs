@@ -50,7 +50,7 @@ namespace ComputerRepairManagement.Forms.References
                 return false;
             }
 
-            var id = _repairType?.Id ?? FormUtils.GetNextId(_repairTypes.GetAll(), item => item.Id);
+            var id = _repairType?.Id ?? 0;
             var repairType = RepairType.Create(id, name, _descriptionTextBox.Text);
 
             if (_repairType is null)

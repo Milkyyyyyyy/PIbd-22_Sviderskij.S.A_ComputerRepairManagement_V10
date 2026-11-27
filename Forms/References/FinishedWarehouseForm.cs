@@ -74,7 +74,7 @@ namespace ComputerRepairManagement.Forms.References
                 return false;
             }
 
-            var id = _warehouse?.Id ?? FormUtils.GetNextId(_warehouses.GetAll(), item => item.Id);
+            var id = _warehouse?.Id ?? 0;
             var warehouse = FinishedWarehouse.Create(id, name, _addressTextBox.Text, capacity);
 
             if (_warehouse is null)
@@ -86,28 +86,7 @@ namespace ComputerRepairManagement.Forms.References
                 _warehouses.Update(warehouse);
             }
 
-            CreateMissingPlaces(warehouse);
             return true;
-        }
-
-        private void CreateMissingPlaces(FinishedWarehouse warehouse)
-        {
-            var existingNumbers = _places
-                .GetByWarehouseId(warehouse.Id)
-                .Select(place => place.PlaceNumber)
-                .ToHashSet();
-            var nextId = FormUtils.GetNextId(_places.GetAll(), item => item.Id);
-
-            for (var placeNumber = 1; placeNumber <= warehouse.Capacity; placeNumber++)
-            {
-                if (existingNumbers.Contains(placeNumber))
-                {
-                    continue;
-                }
-
-                _places.Create(StoragePlace.Create(nextId, warehouse.Id, placeNumber));
-                nextId++;
-            }
         }
     }
 }

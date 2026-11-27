@@ -55,7 +55,7 @@ namespace ComputerRepairManagement.Forms.References
                 return false;
             }
 
-            var id = _part?.Id ?? FormUtils.GetNextId(_parts.GetAll(), item => item.Id);
+            var id = _part?.Id ?? 0;
             var part = Part.Create(id, name, unit, _descriptionTextBox.Text);
 
             if (_part is null)

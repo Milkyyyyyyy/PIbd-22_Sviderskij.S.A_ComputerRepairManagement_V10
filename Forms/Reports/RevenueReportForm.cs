@@ -33,7 +33,8 @@ namespace ComputerRepairManagement.Forms.Reports
             {
                 "По видам ремонта",
                 "По мастерам",
-                "По месяцам"
+                "По месяцам",
+                "По годам"
             });
             _groupingComboBox.SelectedIndex = 0;
 
@@ -86,6 +87,10 @@ namespace ComputerRepairManagement.Forms.Reports
                 case 2:
                     rows = _reports.GetRevenueByMonth(from, to);
                     groupHeader = "Месяц";
+                    break;
+                case 3:
+                    rows = _reports.GetRevenueByYear(from, to);
+                    groupHeader = "Год";
                     break;
                 default:
                     rows = _reports.GetRevenueByRepairType(from, to);

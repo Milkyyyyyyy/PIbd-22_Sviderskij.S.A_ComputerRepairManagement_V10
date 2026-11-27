@@ -2,9 +2,15 @@ using ComputerRepairManagement.Utils;
 
 public class RepairType
 {
+    [System.ComponentModel.DataAnnotations.Key]
     public int Id { get; private set; }
-    public string Name { get; private set; }
+    [System.ComponentModel.DataAnnotations.Required]
+    public string Name { get; private set; } = null!;
     public string? Description { get; private set; }
+
+    protected RepairType()
+    {
+    }
 
     private RepairType(int id, string name, string? description)
     {

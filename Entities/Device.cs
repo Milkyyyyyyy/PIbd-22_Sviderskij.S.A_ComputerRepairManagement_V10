@@ -1,13 +1,19 @@
 ﻿using ComputerRepairManagement.Utils;
 
 public class Device {
+    [System.ComponentModel.DataAnnotations.Key]
     public int Id { get; private set; }
     public int ClientId { get; private set; }
-    public string DeviceType { get; private set; }
+    [System.ComponentModel.DataAnnotations.Required]
+    public string DeviceType { get; private set; } = null!;
     public string? Brand { get; private set; }
     public string? Model { get; private set; }
     public string? SerialNumber { get; private set; }
     public string? Description { get; private set; }
+
+    protected Device()
+    {
+    }
 
     private Device(int id, int clientId, string deviceType, string? brand, string? model, string? serialNumber, string? description) {
         Id = id;
@@ -19,7 +25,7 @@ public class Device {
         Description = description;
     }
     public static Device Create(int id, int clientId, string deviceType, string? brand, string? model, string? serialNumber, string? description) {
-        if (id <= 0)
+        if (id < 0)
             throw new ArgumentException("Некорректный ID техники");
         if (clientId < 0)
             throw new ArgumentException("Некорректный ID владельца техники");
