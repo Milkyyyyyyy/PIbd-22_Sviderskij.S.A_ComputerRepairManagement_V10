@@ -1,10 +1,6 @@
 namespace ComputerRepairManagement.Repositories
 {
-    public interface IClientRepository
+    public interface IClientRepository : ICrudRepository<Client>
     {
-        IEnumerable<Client> GetAll();
-        Client? GetById(int id);
-        void Add(Client client);
-        void Update(Client client);
     }
 }

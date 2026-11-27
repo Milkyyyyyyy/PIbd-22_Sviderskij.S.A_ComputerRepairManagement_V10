@@ -1,6 +1,7 @@
 using Autofac;
 using ComputerRepairManagement.Repositories;
 using ComputerRepairManagement.Repositories.Stubs;
+using ComputerRepairManagement.Reports;
 
 namespace ComputerRepairManagement.IoC
 {
@@ -21,8 +22,11 @@ namespace ComputerRepairManagement.IoC
             builder.RegisterType<FinishedWarehouseRepositoryStub>().As<IFinishedWarehouseRepository>().SingleInstance();
             builder.RegisterType<StoragePlaceRepositoryStub>().As<IStoragePlaceRepository>().SingleInstance();
             builder.RegisterType<StorageHistoryRepositoryStub>().As<IStorageHistoryRepository>().SingleInstance();
+            builder.RegisterType<ReportService>().AsSelf().SingleInstance();
 
-            builder.RegisterType<Form1>().AsSelf();
+            builder.RegisterAssemblyTypes(typeof(ServiceContainer).Assembly)
+                .Where(type => type.IsSubclassOf(typeof(Form)) && !type.IsAbstract)
+                .AsSelf();
 
             return builder.Build();
         }

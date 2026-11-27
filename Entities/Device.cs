@@ -19,7 +19,7 @@ public class Device {
         Description = description;
     }
     public static Device Create(int id, int clientId, string deviceType, string? brand, string? model, string? serialNumber, string? description) {
-        if (id < 0)
+        if (id <= 0)
             throw new ArgumentException("Некорректный ID техники");
         if (clientId < 0)
             throw new ArgumentException("Некорректный ID владельца техники");
