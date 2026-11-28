@@ -2,6 +2,7 @@ namespace ComputerRepairManagement.Repositories
 {
     public interface IRepairOperationRepository
     {
+        IEnumerable<RepairOperation> GetAll();
         RepairOperation? GetById(int id);
         IEnumerable<RepairOperation> GetByOrderId(int orderId);
         IEnumerable<RepairOperation> GetByMasterId(int masterId);

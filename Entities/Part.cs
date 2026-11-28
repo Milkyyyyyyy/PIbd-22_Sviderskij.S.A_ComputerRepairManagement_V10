@@ -2,10 +2,19 @@ using ComputerRepairManagement.Utils;
 
 public class Part
 {
+    [System.ComponentModel.DataAnnotations.Key]
     public int Id { get; private set; }
-    public string Name { get; private set; }
-    public string Unit { get; private set; }
+    [System.ComponentModel.DataAnnotations.Required]
+    public string Name { get; private set; } = null!;
+    [System.ComponentModel.DataAnnotations.Required]
+    public string Unit { get; private set; } = null!;
     public string? Description { get; private set; }
+
+    public ICollection<PartMovement> Movements { get; } = new List<PartMovement>();
+
+    protected Part()
+    {
+    }
 
     private Part(int id, string name, string unit, string? description)
     {

@@ -2,13 +2,21 @@ using ComputerRepairManagement.Utils;
 
 public class RepairOperation
 {
+    [System.ComponentModel.DataAnnotations.Key]
     public int Id { get; private set; }
     public int OrderId { get; private set; }
     public int RepairTypeId { get; private set; }
     public int MasterId { get; private set; }
     public DateTime PerformedAt { get; private set; }
+    [System.ComponentModel.DataAnnotations.Schema.Column(TypeName = "numeric(18,2)")]
     public decimal Price { get; private set; }
     public string? Notes { get; private set; }
+
+    public ICollection<PartMovement> PartMovements { get; } = new List<PartMovement>();
+
+    protected RepairOperation()
+    {
+    }
 
     private RepairOperation(int id, int orderId, int repairTypeId, int masterId, DateTime performedAt, decimal price, string? notes)
     {

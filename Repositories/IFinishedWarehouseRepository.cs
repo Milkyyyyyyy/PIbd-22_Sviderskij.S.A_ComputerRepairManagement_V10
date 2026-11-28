@@ -1,10 +1,6 @@
 namespace ComputerRepairManagement.Repositories
 {
-    public interface IFinishedWarehouseRepository
+    public interface IFinishedWarehouseRepository : ICrudRepository<FinishedWarehouse>
     {
-        IEnumerable<FinishedWarehouse> GetAll();
-        FinishedWarehouse? GetById(int id);
-        void Add(FinishedWarehouse warehouse);
-        void Update(FinishedWarehouse warehouse);
     }
 }

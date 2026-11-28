@@ -2,6 +2,7 @@ using ComputerRepairManagement.Utils;
 
 public class RepairOrder
 {
+    [System.ComponentModel.DataAnnotations.Key]
     public int Id { get; private set; }
     public int DeviceId { get; private set; }
     public DateTime AcceptedAt { get; private set; }
@@ -9,6 +10,10 @@ public class RepairOrder
     public OrderStatus Status { get; private set; }
     public ReceivedAccessories Accessories { get; private set; }
     public string? ProblemDescription { get; private set; }
+
+    protected RepairOrder()
+    {
+    }
 
     private RepairOrder(int id, int deviceId, DateTime acceptedAt, DateTime? completedAt, OrderStatus status, string? problemDescription, ReceivedAccessories accessories)
     {

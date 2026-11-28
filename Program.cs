@@ -1,22 +1,42 @@
 using Autofac;
+using ComputerRepairManagement.Data;
+using ComputerRepairManagement.Forms;
 using ComputerRepairManagement.IoC;
+using Microsoft.EntityFrameworkCore;
+using Serilog;
 
 namespace ComputerRepairManagement
 {
     internal static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
-            using var container = ServiceContainer.BuildContainer();
-            Application.Run(container.Resolve<Form1>());
+            try
+            {
+                using var configuration = DataContextFactory.LoadConfiguration();
+                Log.Logger = new LoggerConfiguration().ReadFrom.Configuration(configuration).CreateLogger();
+
+                using var container = ServiceContainer.BuildContainer(configuration, Log.Logger);
+                using (var context = container.Resolve<DataContext>())
+                {
+                    context.Database.Migrate();
+                }
+
+                Log.Information("Приложение запущено");
+                Application.Run(container.Resolve<MainForm>());
+            }
+            catch (Exception exception)
+            {
+                Log.Fatal(exception, "Ошибка приложения");
+                MessageBox.Show(exception.Message, "Ошибка приложения", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                Log.CloseAndFlush();
+            }
         }
     }
 }
